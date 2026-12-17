@@ -20,9 +20,13 @@ Every page has an EN / ไทย switch. The choice is saved in the browser.
 ```bash
 npm install
 npm run dev     # http://localhost:3000
-npm run build   # production build
+npm run build   # static site in out/ (upload its contents to any web host)
 npm run lint
 ```
+
+## Deploy
+
+`npm run build` writes a complete static site to `out/`. Upload everything inside `out/` (including the hidden `.htaccess`) to the web root of your hosting, for example `public_html` on cPanel. No Node.js is needed on the server.
 
 ## Contact details and leads
 

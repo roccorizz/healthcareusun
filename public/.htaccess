@@ -1,0 +1,3 @@
+# For Apache / cPanel hosting
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
