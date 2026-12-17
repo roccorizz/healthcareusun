@@ -39,4 +39,4 @@ The free growth audit form sends each lead by email to `info@usundigital.com` th
 - `src/app/globals.css`: brand colours, fonts and the design's animations
 - `public/images/`: logo, client logos and illustrations
 
-The homepage hero and audit form photos are in `public/images/photos`. Other sections still load photos from the design tool's image CDN; if those are unavailable, the bundled illustrations stay in place.
+All homepage photos are in `public/images/photos`. The tool pages still load photos from the design tool's image CDN; if those are unavailable, the bundled illustrations stay in place.

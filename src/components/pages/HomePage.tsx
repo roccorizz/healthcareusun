@@ -407,7 +407,7 @@ export default function HomePage() {
                 {g.numTitle}
               </h2>
             </div>
-            <PhotoImg className="w-[300px] max-w-full h-auto flex-none rounded-[22px] block" src="/images/illustrations/home-map.svg" alt={t.alt.map} photo="https://d8j0ntlcm91z4.cloudfront.net/user_3GDUGdr3l3KiS1e0inR0w1Nzj32/hf_20261215_050054_b1b110ff-43d9-421f-aa32-796922122034.png" width="300" height="212" loading="lazy" />
+            <PhotoImg className="w-[300px] max-w-full h-auto flex-none rounded-[22px] block" src="/images/illustrations/home-map.svg" alt={t.alt.map} photo="/images/photos/growth-opportunity.webp" width="300" height="212" loading="lazy" />
           </div>
           <div className="ud-stag flex flex-wrap gap-[20px] mb-[20px]" ref={numRef}>
             <div className="ud-lift flex-[1_1_230px] min-w-0 border border-line rounded-[20px] bg-white p-[26px]">
@@ -607,7 +607,7 @@ export default function HomePage() {
                 {t.toolsTitle}
               </h2>
             </div>
-            <PhotoImg className="w-[300px] max-w-full h-auto flex-none rounded-[22px] block" src="/images/illustrations/home-chat.svg" alt={t.alt.chat} photo="https://d8j0ntlcm91z4.cloudfront.net/user_3GDUGdr3l3KiS1e0inR0w1Nzj32/hf_20261215_050049_91b017ab-dbbb-42bf-bbf6-4354d5633850.png" width="300" height="212" loading="lazy" />
+            <PhotoImg className="w-[300px] max-w-full h-auto flex-none rounded-[22px] block" src="/images/illustrations/home-chat.svg" alt={t.alt.chat} photo="/images/photos/growth-tools.webp" width="300" height="212" loading="lazy" />
           </div>
           <div className="ud-stag flex flex-wrap gap-[20px]">
             {tools.map((x, i4) => (
@@ -668,7 +668,7 @@ export default function HomePage() {
                 {t.procTitle}
               </h2>
             </div>
-            <PhotoImg className="w-[300px] max-w-full h-auto flex-none rounded-[22px] block" src="/images/illustrations/home-steps.svg" alt={t.alt.steps} photo="https://d8j0ntlcm91z4.cloudfront.net/user_3GDUGdr3l3KiS1e0inR0w1Nzj32/hf_20261215_050049_47aa715f-6a88-4c77-9e66-6d94186aa12a.png" width="300" height="212" loading="lazy" />
+            <PhotoImg className="w-[300px] max-w-full h-auto flex-none rounded-[22px] block" src="/images/illustrations/home-steps.svg" alt={t.alt.steps} photo="/images/photos/growth-process.webp" width="300" height="212" loading="lazy" />
           </div>
           <div className="ud-stag flex flex-wrap gap-[28px]">
             {t.steps.map((s, i5) => (
