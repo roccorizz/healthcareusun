@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { homeCopy } from "@/content/home";
 import { useLang } from "@/lib/lang";
-import { EMAIL, WHATSAPP_URL } from "@/lib/site";
+import { EMAIL, LINE_URL, WHATSAPP_URL } from "@/lib/site";
 
 export default function SiteFooter() {
   const t = homeCopy(useLang().lang);
@@ -47,13 +47,13 @@ export default function SiteFooter() {
             </svg>
             WhatsApp: +66633697522
           </a>
-          <span className="flex items-center gap-[10px]">
+          <a className="text-white flex items-center gap-[10px]" href={LINE_URL} target="_blank" rel="noopener noreferrer">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FDBA74" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4 5h16v11H9l-5 4z" />
               <path d="M8 10h8" />
             </svg>
             {t.foot.line}
-          </span>
+          </a>
           <a className="text-white flex items-center gap-[10px]" href={`mailto:${EMAIL}`}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FDBA74" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="5" width="18" height="14" rx="2" />

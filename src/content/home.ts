@@ -178,7 +178,7 @@ export const HOME = {
       "contact": "Contact",
       "addr": "11/24 Sukhumvit soi 1, Watthana, Bangkok 10110, Thailand",
       "rights": "© 2026 Usun Digital. All rights reserved.",
-      "line": "LINE: +66633697522"
+      "line": "LINE: @825alsck"
     }
   },
   "th": {
@@ -357,7 +357,7 @@ export const HOME = {
       "contact": "ติดต่อเรา",
       "addr": "11/24 สุขุมวิท ซอย 1 เขตวัฒนา กรุงเทพฯ 10110",
       "rights": "© 2026 Usun Digital สงวนลิขสิทธิ์",
-      "line": "LINE: +66633697522"
+      "line": "LINE: @825alsck"
     }
   }
 };

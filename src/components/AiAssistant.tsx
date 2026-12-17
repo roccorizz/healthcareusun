@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { homeCopy } from "@/content/home";
 import { useLang } from "@/lib/lang";
-import { WHATSAPP_URL } from "@/lib/site";
+import { LINE_URL, WHATSAPP_URL } from "@/lib/site";
 
 /** Floating assistant menu plus LINE and WhatsApp shortcuts, on every page. */
 export default function AiAssistant() {
@@ -52,13 +52,13 @@ export default function AiAssistant() {
             <a className="ud-ai-chip block py-[11px] px-[14px] border border-peach-200 rounded-full bg-peach-50 text-rust font-semibold text-[14px] leading-[1.2] no-underline" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
               {t.ai.wa}
             </a>
-            <a className="ud-ai-chip block py-[11px] px-[14px] border border-peach-200 rounded-full bg-peach-50 text-rust font-semibold text-[14px] leading-[1.2] no-underline" href="#contact">
+            <a className="ud-ai-chip block py-[11px] px-[14px] border border-peach-200 rounded-full bg-peach-50 text-rust font-semibold text-[14px] leading-[1.2] no-underline" href={LINE_URL} target="_blank" rel="noopener noreferrer">
               {t.ai.line}
             </a>
           </div>
         </div>
       </details>
-      <a className="ud-pulse-g ud-pop w-[56px] h-[56px] rounded-full bg-line-app flex items-center justify-center shadow-[0_6px_20px_rgba(17,17,17,.25)]" href="#contact" aria-label={lang === "th" ? "เพิ่มเพื่อนทาง LINE" : "Add us on LINE"}>
+      <a className="ud-pulse-g ud-pop w-[56px] h-[56px] rounded-full bg-line-app flex items-center justify-center shadow-[0_6px_20px_rgba(17,17,17,.25)]" href={LINE_URL} target="_blank" rel="noopener noreferrer" aria-label={lang === "th" ? "เพิ่มเพื่อนทาง LINE" : "Add us on LINE"}>
         <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 3C6.5 3 3 6.2 3 10c0 3.4 2.9 6.2 7 6.9l-.5 2.6 4.6-3.2C18 15.7 21 13.3 21 10c0-3.8-3.5-7-9-7z" fill="#111111" />
         </svg>

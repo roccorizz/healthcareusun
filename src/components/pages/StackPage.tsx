@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
 import PhotoImg from "@/components/PhotoImg";
 import { useLang } from "@/lib/lang";
-import { WHATSAPP_URL } from "@/lib/site";
+import { LINE_URL, WHATSAPP_URL } from "@/lib/site";
 
 /** Service modules: id, name, description, weeks to launch. */
 const MODULES: [string, string, string, number][] = [
@@ -864,7 +864,7 @@ export default function StackPage() {
               </svg>
               {tr("WhatsApp")}
             </a>
-            <a className="inline-flex items-center gap-[10px] py-[17px] px-[22px] rounded-full bg-white text-ink font-semibold text-[16px] leading-[1]" href="#contact">
+            <a className="inline-flex items-center gap-[10px] py-[17px] px-[22px] rounded-full bg-white text-ink font-semibold text-[16px] leading-[1]" href={LINE_URL} target="_blank" rel="noopener noreferrer">
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 3C6.5 3 3 6.2 3 10c0 3.4 2.9 6.2 7 6.9l-.5 2.6 4.6-3.2C18 15.7 21 13.3 21 10c0-3.8-3.5-7-9-7z" fill="#111111" />
               </svg>

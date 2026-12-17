@@ -63,9 +63,9 @@ export default function SiteHeader() {
               </Fragment>
             ))}
           </div>
-          <a className="inline-block py-[13px] px-[20px] rounded-full bg-brand text-ink font-semibold text-[14px] leading-[1] whitespace-nowrap" href="#contact">
+          <Link className="inline-block py-[13px] px-[20px] rounded-full bg-brand text-ink font-semibold text-[14px] leading-[1] whitespace-nowrap" href="/#lead">
             {t.nav.cta}
-          </a>
+          </Link>
         </div>
       </div>
     </nav>

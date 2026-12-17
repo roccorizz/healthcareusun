@@ -5,7 +5,7 @@ import { Fragment, useState } from "react";
 import PhotoImg from "@/components/PhotoImg";
 import { HOME_STATS, homeCopy, type Audience } from "@/content/home";
 import { useLang } from "@/lib/lang";
-import { WHATSAPP_URL } from "@/lib/site";
+import { LEAD_ENDPOINT, LINE_URL, WHATSAPP_URL } from "@/lib/site";
 import { useCountUp } from "@/lib/useCountUp";
 
 const AUDIENCES: Audience[] = ["hospital", "dental", "aesthetics", "wellness"];
@@ -82,12 +82,20 @@ export default function HomePage() {
     const form = e.currentTarget;
     setFormStatus("sending");
     try {
-      const res = await fetch("/api/lead", {
+      const fields = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const res = await fetch(LEAD_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), lang }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...fields,
+          consent: fields.consent ? "Yes (PDPA)" : "No",
+          language: lang,
+          _subject: `Free growth audit request: ${fields.organisation}`,
+          _template: "table",
+        }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+      if (!res.ok || String(data.success) !== "true") throw new Error(String(res.status));
       form.reset();
       setFormStatus("sent");
     } catch {
@@ -169,7 +177,7 @@ export default function HomePage() {
                 </svg>
                 {t.wa}
               </a>
-              <a className="inline-flex items-center gap-[10px] py-[17px] px-[22px] rounded-full bg-line-app text-ink font-semibold text-[16px] leading-[1]" href="#contact">
+              <a className="inline-flex items-center gap-[10px] py-[17px] px-[22px] rounded-full bg-line-app text-ink font-semibold text-[16px] leading-[1]" href={LINE_URL} target="_blank" rel="noopener noreferrer">
                 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 3C6.5 3 3 6.2 3 10c0 3.4 2.9 6.2 7 6.9l-.5 2.6 4.6-3.2C18 15.7 21 13.3 21 10c0-3.8-3.5-7-9-7z" fill="#111111" />
                 </svg>
@@ -217,7 +225,7 @@ export default function HomePage() {
                         <path d="M0 0c-8-10-26-4-22 12 3 10 14 18 22 24 8-6 19-14 22-24 4-16-14-22-22-12z" fill="#F97316" stroke="#111111" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
                       </g>
                     </svg>
-                    <div className="absolute inset-0" role="img" aria-label="Patient coordinator welcoming an international couple at a Bangkok hospital" style={{ background: "url(https://d8j0ntlcm91z4.cloudfront.net/user_3GDUGdr3l3KiS1e0inR0w1Nzj32/hf_20261215_044623_5cbb076b-1778-4163-90eb-58fb4f310cf3.png) center/cover no-repeat" }}></div>
+                    <div className="absolute inset-0" role="img" aria-label="Patient coordinator welcoming an international couple at a Bangkok hospital" style={{ background: "url(/images/photos/hero-hospital.webp) center/cover no-repeat" }}></div>
                   </div>
                 </>
               ) : null}
@@ -241,7 +249,7 @@ export default function HomePage() {
                       <path d="M380 219L383.3 226.7L391 230L383.3 233.3L380 241L376.7 233.3L369 230L376.7 226.7z" fill="#C2410C" />
                       <path d="M50 50L53.0 57.0L60 60L53.0 63.0L50 70L47.0 63.0L40 60L47.0 57.0z" fill="#F97316" />
                     </svg>
-                    <div className="absolute inset-0" style={{ background: "url(https://d8j0ntlcm91z4.cloudfront.net/user_3GDUGdr3l3KiS1e0inR0w1Nzj32/hf_20261215_050050_b640a461-7794-4b28-9f20-a8a2cef05ecc.png) center/cover no-repeat" }}></div>
+                    <div className="absolute inset-0" style={{ background: "url(/images/photos/hero-dental.webp) center/cover no-repeat" }}></div>
                   </div>
                 </>
               ) : null}
@@ -263,7 +271,7 @@ export default function HomePage() {
                       <path d="M345 208L348.6 216.4L357 220L348.6 223.6L345 232L341.4 223.6L333 220L341.4 216.4z" fill="#F97316" />
                       <path d="M70 204L73.3 211.7L81 215L73.3 218.3L70 226L66.7 218.3L59 215L66.7 211.7z" fill="#F97316" />
                     </svg>
-                    <div className="absolute inset-0" style={{ background: "url(https://d8j0ntlcm91z4.cloudfront.net/user_3GDUGdr3l3KiS1e0inR0w1Nzj32/hf_20261215_050050_bb51c328-4829-48ea-9ffc-e95ec4622933.png) center/cover no-repeat" }}></div>
+                    <div className="absolute inset-0" style={{ background: "url(/images/photos/hero-aesthetics.webp) center/cover no-repeat" }}></div>
                   </div>
                 </>
               ) : null}
@@ -286,7 +294,7 @@ export default function HomePage() {
                       <path d="M350 78L353.6 86.4L362 90L353.6 93.6L350 102L346.4 93.6L338 90L346.4 86.4z" fill="#C2410C" />
                       <path d="M360 241L362.7 247.3L369 250L362.7 252.7L360 259L357.3 252.7L351 250L357.3 247.3z" fill="#F97316" />
                     </svg>
-                    <div className="absolute inset-0" style={{ background: "url(https://d8j0ntlcm91z4.cloudfront.net/user_3GDUGdr3l3KiS1e0inR0w1Nzj32/hf_20261215_050049_81e6f7c7-5b3e-4db0-86fa-b95067e3bb74.png) center/cover no-repeat" }}></div>
+                    <div className="absolute inset-0" style={{ background: "url(/images/photos/hero-wellness.webp) center/cover no-repeat" }}></div>
                   </div>
                 </>
               ) : null}
@@ -724,9 +732,11 @@ export default function HomePage() {
                   </span>
                 </li>
               </ul>
-              <PhotoImg className="w-[400px] max-w-full h-auto rounded-[22px] block" src="/images/illustrations/home-lead.svg" alt={t.lead.alt} photo="https://d8j0ntlcm91z4.cloudfront.net/user_3GDUGdr3l3KiS1e0inR0w1Nzj32/hf_20261215_050049_ca84751a-199b-4d15-abc2-fb877a00f53f.png" width="400" height="283" loading="lazy" />
+              <PhotoImg className="w-[400px] max-w-full h-auto rounded-[22px] block" src="/images/illustrations/home-lead.svg" alt={t.lead.alt} photo="/images/photos/growth-audit.webp" width="400" height="283" loading="lazy" />
             </div>
             <form onSubmit={onLeadSubmit} className="flex-[1_1_440px] min-w-0 bg-ivory border border-line-soft rounded-[24px] p-[32px] flex flex-col gap-[18px] shadow-[0_10px_30px_rgba(124,45,18,.08)]">
+              {/* Spam trap: people never see or fill this field. */}
+              <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
               <div className="flex flex-wrap gap-[18px]">
                 <label className="flex flex-col gap-[8px] font-semibold text-[13px] leading-[1.3] text-ink-soft flex-[1_1_220px] min-w-0">
                   <span>
@@ -835,7 +845,7 @@ export default function HomePage() {
               </svg>
               WhatsApp
             </a>
-            <a className="inline-flex items-center gap-[10px] py-[17px] px-[22px] rounded-full bg-white text-ink font-semibold text-[16px] leading-[1]" href="#contact">
+            <a className="inline-flex items-center gap-[10px] py-[17px] px-[22px] rounded-full bg-white text-ink font-semibold text-[16px] leading-[1]" href={LINE_URL} target="_blank" rel="noopener noreferrer">
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 3C6.5 3 3 6.2 3 10c0 3.4 2.9 6.2 7 6.9l-.5 2.6 4.6-3.2C18 15.7 21 13.3 21 10c0-3.8-3.5-7-9-7z" fill="#111111" />
               </svg>

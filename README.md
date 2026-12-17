@@ -24,13 +24,11 @@ npm run build   # production build
 npm run lint
 ```
 
-## Configuration
+## Contact details and leads
 
-Copy `.env.example` to `.env.local` and set:
+Contact details live in `src/lib/site.ts`: WhatsApp number, email, LINE Official Account ID.
 
-- `LEAD_WEBHOOK_URL`: where the free growth audit form sends each lead, as a JSON POST (for example a Zapier, Make or Google Apps Script webhook). Without it the form shows an error and points people to WhatsApp.
-
-Contact details (WhatsApp number, email) live in `src/lib/site.ts`.
+The free growth audit form sends each lead by email to `info@usundigital.com` through [FormSubmit](https://formsubmit.co). The first time the form is used, FormSubmit sends that inbox an activation email. Click the link in it, and leads arrive from then on.
 
 ## Where things are
 
@@ -41,4 +39,4 @@ Contact details (WhatsApp number, email) live in `src/lib/site.ts`.
 - `src/app/globals.css`: brand colours, fonts and the design's animations
 - `public/images/`: logo, client logos and illustrations
 
-Some illustrations are replaced by photos hosted on the design tool's image CDN once they load. If those photos are unavailable, the bundled illustrations stay in place.
+The homepage hero and audit form photos are in `public/images/photos`. Other sections still load photos from the design tool's image CDN; if those are unavailable, the bundled illustrations stay in place.
