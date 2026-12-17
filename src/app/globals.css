@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+/* Usun Digital design tokens, from the v8 homepage design. */
+@theme {
+  --font-sans: var(--font-inter), var(--font-plex-thai), var(--font-noto-arabic), var(--font-noto-bengali), sans-serif;
+  --font-display: var(--font-poppins), var(--font-plex-thai), sans-serif;
+
+  --color-brand: #f97316;
+  --color-brand-deep: #c2410c;
+  --color-brand-light: #fdba74;
+  --color-rust: #7c2d12;
+  --color-ink: #111111;
+  --color-ink-soft: #2b2a27;
+  --color-muted: #5a5750;
+  --color-stone: #7a746a;
+  --color-line: #eadfd3;
+  --color-line-soft: #f0e6dc;
+  --color-cream: #fff1e4;
+  --color-ivory: #fff9f3;
+  --color-peach-50: #fff4ea;
+  --color-peach-100: #ffe3cc;
+  --color-peach-200: #f3c9a8;
+  --color-whatsapp: #25d366;
+  --color-line-app: #06c755;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  a {
+    color: #b93a07;
+    text-decoration: none;
+  }
+  a:hover {
+    color: #7c2504;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  /* The design was drawn with browser defaults for inline media, not
+     Tailwind's block images. Restore them. */
+  img,
+  svg,
+  video {
+    display: inline;
+    vertical-align: baseline;
+  }
+}
+
+/* Motion and hover effects from the design. They all switch off for people
+   who ask their system for reduced motion. */
+@layer components {
+  @keyframes ud-up { 
+    0% { opacity: 0; transform: translateY(28px); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes ud-fade { 
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes ud-pop { 
+    0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes ud-float { 
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes ud-blob { 
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    50% { transform: translate(-40px, 30px) scale(1.08); }
+  }
+  @keyframes ud-pulse-o { 
+    0% { box-shadow: rgba(249, 115, 22, 0.55) 0px 0px 0px 0px; }
+    70% { box-shadow: rgba(249, 115, 22, 0) 0px 0px 0px 16px; }
+    100% { box-shadow: rgba(249, 115, 22, 0) 0px 0px 0px 0px; }
+  }
+  @keyframes ud-pulse-g { 
+    0% { box-shadow: rgba(37, 211, 102, 0.6) 0px 0px 0px 0px; }
+    70% { box-shadow: rgba(37, 211, 102, 0) 0px 0px 0px 16px; }
+    100% { box-shadow: rgba(37, 211, 102, 0) 0px 0px 0px 0px; }
+  }
+  @keyframes ud-draw { 
+    0% { stroke-dashoffset: 1000; }
+    100% { stroke-dashoffset: 0; }
+  }
+  @keyframes ud-grow { 
+    0% { transform: scaleY(0); }
+    100% { transform: scaleY(1); }
+  }
+  @keyframes ud-growx { 
+    0% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+  }
+  @keyframes ud-marquee { 
+    0% { transform: translateX(0px); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes ud-dot { 
+    0%, 80%, 100% { opacity: 0.25; transform: translateY(0px); }
+    40% { opacity: 1; transform: translateY(-4px); }
+  }
+  @keyframes ud-spin { 
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes ud-blink { 
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
+  @keyframes ud-shine { 
+    0% { transform: translateX(-150%) skewX(-20deg); }
+    60%, 100% { transform: translateX(350%) skewX(-20deg); }
+  }
+  @keyframes ud-ringdraw { 
+    0% { stroke-dasharray: 0, 340; }
+  }
+  @keyframes ud-check { 
+    0% { stroke-dashoffset: 30; }
+    100% { stroke-dashoffset: 0; }
+  }
+  .ud-in { animation: 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0s 1 normal backwards running ud-up; }
+  .ud-d1 { animation-delay: 0.12s; }
+  .ud-d2 { animation-delay: 0.24s; }
+  .ud-d3 { animation-delay: 0.36s; }
+  .ud-d4 { animation-delay: 0.48s; }
+  .ud-d5 { animation-delay: 0.6s; }
+  .ud-pop { animation: 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0s 1 normal backwards running ud-pop; }
+  .ud-rev, .ud-stag > * { animation: 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0s 1 normal backwards running ud-up; }
+  .ud-stag > :nth-child(2) { animation-delay: 0.1s; }
+  .ud-stag > :nth-child(3) { animation-delay: 0.2s; }
+  .ud-stag > :nth-child(4) { animation-delay: 0.3s; }
+  .ud-stag > :nth-child(5) { animation-delay: 0.4s; }
+  .ud-stag > :nth-child(6) { animation-delay: 0.5s; }
+  .ud-stag > :nth-child(n+7) { animation-delay: 0.6s; }
+  svg .ud-pop, svg .ud-in { transform-box: fill-box; transform-origin: center center; }
+  .ud-float { animation: 6s ease-in-out 0s infinite normal none running ud-float; }
+  .ud-blob { animation: 14s ease-in-out 0s infinite normal none running ud-blob; }
+  .ud-pulse { animation: 2.4s ease-out 0s infinite normal none running ud-pulse-o; }
+  .ud-pulse-g { animation: 2.4s ease-out 0s infinite normal none running ud-pulse-g; }
+  .ud-line { stroke-dasharray: 1000; animation: 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s 1 normal backwards running ud-draw; }
+  .ud-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0s 1 normal backwards running ud-grow; }
+  .ud-growx { transform-origin: 0px 50%; animation: 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s 1 normal backwards running ud-growx; }
+  .ud-ring { animation: 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s 1 normal backwards running ud-ringdraw; }
+  .ud-check { stroke-dasharray: 30; animation: 0.5s ease-out 0.15s 1 normal backwards running ud-check; }
+  .ud-spin { transform-box: view-box; transform-origin: 50% 50%; animation: 4s linear 0s infinite normal none running ud-spin; }
+  .ud-spinner { animation: 0.9s linear 0s infinite normal none running ud-spin; }
+  .ud-blink { animation: 2.4s ease-in-out 0s infinite normal none running ud-blink; }
+  .ud-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: rgb(194, 65, 12); animation: 1.2s ease 0s infinite normal none running ud-dot; }
+  .ud-dot:nth-child(2) { animation-delay: 0.15s; }
+  .ud-dot:nth-child(3) { animation-delay: 0.3s; }
+  .ud-lift { transition: transform 0.25s, box-shadow 0.25s; }
+  .ud-lift:hover { transform: translateY(-6px); box-shadow: rgba(124, 45, 18, 0.14) 0px 18px 40px; }
+  .ud-shine { position: relative; overflow: hidden; }
+  .ud-shine::after { content: ""; position: absolute; top: 0px; bottom: 0px; left: 0px; width: 35%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent); animation: 3.6s ease-in-out 0s infinite normal none running ud-shine; pointer-events: none; }
+  .ud-marquee:hover .ud-track { animation-play-state: paused; }
+  .ud-track { animation: 32s linear 0s infinite normal none running ud-marquee; }
+  .ud-rows > div, .ud-rows > li { animation: 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0s 1 normal backwards running ud-up; }
+  .ud-rows > :nth-child(2) { animation-delay: 0.12s; }
+  .ud-rows > :nth-child(3) { animation-delay: 0.24s; }
+  .ud-rows > :nth-child(4) { animation-delay: 0.36s; }
+  .ud-rows > :nth-child(5) { animation-delay: 0.48s; }
+  .ud-rows > :nth-child(6) { animation-delay: 0.6s; }
+  .ud-trs tbody tr { animation: 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0s 1 normal backwards running ud-up; }
+  .ud-trs tbody tr:nth-child(2) { animation-delay: 0.1s; }
+  .ud-trs tbody tr:nth-child(3) { animation-delay: 0.2s; }
+  .ud-trs tbody tr:nth-child(4) { animation-delay: 0.3s; }
+  .ud-trs tbody tr:nth-child(5) { animation-delay: 0.4s; }
+  details[open] > p { animation: 0.4s ease 0s 1 normal none running ud-fade; }
+  summary { transition: color 0.2s; }
+  summary:hover { color: rgb(194, 65, 12); }
+  .ud-ic { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .ud-lift:hover .ud-ic, button:hover .ud-ic { transform: rotate(-8deg) scale(1.12); }
+  .ud-arrow { flex: 0 0 auto; transition: transform 0.25s; }
+  a:hover .ud-arrow, button:hover .ud-arrow { transform: translateX(4px); }
+  .ud-chev { flex: 0 0 auto; transition: transform 0.3s; }
+  details[open] .ud-chev { transform: rotate(180deg); }
+  @supports (animation-timeline: view()) {
+    .ud-rev, .ud-stag > *, .ud-rows > div, .ud-rows > li, .ud-trs tbody tr { animation-timeline: view(); animation-range: entry cover 22%; animation-delay: 0s; animation-duration: auto; animation-timing-function: linear; }
+    .ud-line, .ud-bar, .ud-growx { animation-timeline: view(); animation-range: entry 10% cover 40%; animation-delay: 0s; animation-duration: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation: auto ease 0s 1 normal none running none !important; transition: none !important; }
+  }
+  .ud-ai summary { list-style: none; }
+  .ud-ai summary::-webkit-details-marker { display: none; }
+  .ud-ai a.ud-ai-chip:hover { background: rgb(255, 227, 204); }
+
+  .ud-photohero.has-photo {
+    background-image: linear-gradient(90deg, rgba(255, 244, 234, 0.97) 0%, rgba(255, 244, 234, 0.92) 48%, rgba(255, 244, 234, 0.35) 70%, rgba(255, 244, 234, 0) 100%), var(--ph) !important;
+    background-size: cover !important;
+    background-position: right center !important;
+  }
+  .ud-photohero.has-photo > div { min-height: 400px; }
+  .ud-photohero.has-photo .ud-art { visibility: hidden; }
+  @media (max-width: 900px) {
+    .ud-photohero.has-photo { background-image: linear-gradient(rgba(255, 244, 234, 0.9), rgba(255, 244, 234, 0.9)), var(--ph) !important; }
+    .ud-photohero.has-photo > div { min-height: 0; }
+    .ud-photohero.has-photo .ud-art { display: none !important; }
+  }
+}
