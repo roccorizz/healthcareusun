@@ -17,14 +17,13 @@ const notoArabic = Noto_Sans_Arabic({ variable: "--font-noto-arabic", subsets: [
 const notoBengali = Noto_Sans_Bengali({ variable: "--font-noto-bengali", subsets: ["bengali"], preload: false });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://usundigital.com"),
+  metadataBase: new URL("https://healthcare.usundigital.com"),
   title: {
     default: "Usun Digital | Medical tourism marketing agency in Bangkok",
     template: "%s | Usun Digital",
   },
   description:
     "Medical tourism marketing for Thai hospitals and clinics: WhatsApp and LINE AI agent chatbots, healthcare SEO and ads that bring international patients.",
-  icons: { icon: "/images/usun-digital-logo.png" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
